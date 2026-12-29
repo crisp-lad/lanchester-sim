@@ -24,7 +24,10 @@
 body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
 header, main { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 header { padding-top: 24px; padding-bottom: 16px; }
-h1 { font-size: 24px; margin: 0 0 4px; }
+h1 { font-size: 24px; margin: 0; }
+.title { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.repo { display: flex; align-items: center; gap: 8px; min-height: 40px; text-decoration: none; }
+.repo:hover span { text-decoration: underline; }
 h2 { font-size: 17px; margin: 0 0 10px; }
 h3 { font-size: 15px; margin: 18px 0 8px; }
 header p { margin: 0; color: var(--ink-2); }
@@ -105,6 +108,9 @@ details { margin-top: 10px; font-size: 14px; } .controls details { margin: 0; } 
   header, main { padding-left: 12px; padding-right: 12px; }
   main { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .controls { grid-column: 1; grid-row: auto; }
+  h1 { font-size: 20px; }
+  .repo { min-width: 40px; justify-content: flex-end; }
+  .repo span { display: none; }
   #field { height: 240px; }
   .score strong { font-size: 24px; }
   .playback .inline { margin-left: 0; }
