@@ -35,3 +35,7 @@ it('has one main heading and does not block search engines', () => {
   expect(html.match(/<h1/g)).toHaveLength(1);
   expect(html).not.toMatch(/noindex/);
 });
+
+it('keeps the Google Search Console tag, which must stay for the site to remain verified', () => {
+  expect(attr('meta name="google-site-verification"', 'content')).toBe('PqI7L_cakt-nY7HU9QDBr4QmRBYiuXBUquZlcgDSUwo');
+});
