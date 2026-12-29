@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanchester battle simulator</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='5' cy='8' r='4' fill='%23257de0'/><circle cx='11' cy='8' r='4' fill='%23f47230'/></svg>">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header>
+  <h1>Lanchester battle simulator</h1>
+  <p>Two armies wear each other down. Every casualty is random, at the rate Lanchester's law predicts.</p>
+</header>
+<main>
+  <section class="card stage" aria-labelledby="h-battle">
+    <h2 id="h-battle" class="sr">Battlefield</h2>
+    <div class="score">
+      <div><span class="name"><i class="dot a"></i>Army A</span><strong id="count-a"></strong></div>
+      <p id="status" role="status"></p>
+      <div class="right"><span class="name"><i class="dot b"></i>Army B</span><strong id="count-b"></strong></div>
+    </div>
+    <canvas id="field" role="img" aria-label="Battlefield"></canvas>
+    <p id="field-key" class="note"></p>
+    <p id="event" class="event" role="status"></p>
+    <div class="playback">
+      <button id="play" class="primary" type="button">Start</button>
+      <button id="reset" type="button">Reset</button>
+      <button id="reseed" type="button">New random battle</button>
+      <label class="inline">Speed
+        <select id="speed">
+          <option value="0.25">¼×</option><option value="0.5">½×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <form id="controls" class="card controls" aria-label="Battle setup">
+    <label>Preset<select id="preset"></select></label>
+    <p id="preset-note" class="note"></p>
+    <table class="setup">
+      <thead><tr><td></td><th scope="col"><i class="dot a"></i>Army A</th><th scope="col"><i class="dot b"></i>Army B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Soldiers</th>
+          <td><input id="a-soldiers" type="number" min="0" max="20000" step="1" required aria-label="Army A: soldiers"></td>
+          <td><input id="b-soldiers" type="number" min="0" max="20000" step="1" required aria-label="Army B: soldiers"></td></tr>
+        <tr><th scope="row">Effectiveness</th>
+          <td><input id="a-effectiveness" type="number" min="0" max="1" step="any" required aria-label="Army A: effectiveness"></td>
+          <td><input id="b-effectiveness" type="number" min="0" max="1" step="any" required aria-label="Army B: effectiveness"></td></tr>
+        <tr><th scope="row">Position</th>
+          <td><select id="a-position" aria-label="Army A: position"><option value="open">Open</option><option value="hidden">Hidden</option></select></td>
+          <td><select id="b-position" aria-label="Army B: position"><option value="open">Open</option><option value="hidden">Hidden</option></select></td></tr>
+        <tr><th scope="row">Reinforcements per time unit</th>
+          <td><input id="a-reinforcements" type="number" min="0" max="100" step="any" required aria-label="Army A: reinforcements per time unit"></td>
+          <td><input id="b-reinforcements" type="number" min="0" max="100" step="any" required aria-label="Army B: reinforcements per time unit"></td></tr>
+      </tbody>
+    </table>
+    <p id="effect-note" class="note"></p>
+    <label>Army B attacks
+      <select id="bWaves"><option value="1">All together</option><option value="2">In two halves, one after the other</option></select>
+    </label>
+    <details id="more">
+      <summary>More rules</summary>
+      <table class="setup">
+        <thead><tr><td></td><th scope="col"><i class="dot a"></i>Army A</th><th scope="col"><i class="dot b"></i>Army B</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Quits after losing (%)</th>
+          <td><input id="a-quitAt" type="number" min="1" max="100" step="any" required aria-label="Army A: quits after losing (%)"></td>
+          <td><input id="b-quitAt" type="number" min="1" max="100" step="any" required aria-label="Army B: quits after losing (%)"></td></tr>
+        <tr><th scope="row">Relief force</th>
+          <td><input id="a-reliefSize" type="number" min="0" max="20000" step="1" required aria-label="Army A: relief force"></td>
+          <td><input id="b-reliefSize" type="number" min="0" max="20000" step="1" required aria-label="Army B: relief force"></td></tr>
+        <tr><th scope="row">Relief arrives at time</th>
+          <td><input id="a-reliefTime" type="number" min="0" max="1000" step="any" required aria-label="Army A: relief arrives at time"></td>
+          <td><input id="b-reliefTime" type="number" min="0" max="1000" step="any" required aria-label="Army B: relief arrives at time"></td></tr>
+        <tr><th scope="row">Ammunition (hits)</th>
+          <td><input id="a-hits" type="number" min="0" max="1000000" step="1" placeholder="No limit" aria-label="Army A: ammunition (hits)"></td>
+          <td><input id="b-hits" type="number" min="0" max="1000000" step="1" placeholder="No limit" aria-label="Army B: ammunition (hits)"></td></tr>
+          <tr><th scope="row">Second unit type: soldiers</th>
+            <td><input id="a-soldiers2" type="number" min="0" max="20000" step="1" required aria-label="Army A: second unit type: soldiers"></td>
+            <td><input id="b-soldiers2" type="number" min="0" max="20000" step="1" required aria-label="Army B: second unit type: soldiers"></td></tr>
+          <tr><th scope="row">Second unit type: effectiveness</th>
+            <td><input id="a-effectiveness2" type="number" min="0" max="1" step="any" required aria-label="Army A: second unit type: effectiveness"></td>
+            <td><input id="b-effectiveness2" type="number" min="0" max="1" step="any" required aria-label="Army B: second unit type: effectiveness"></td></tr>
+          <tr><th scope="row">Shoots first at</th>
+            <td><select id="a-target" aria-label="Army A: shoots first at"><option value="any">Anyone</option><option value="first">Main troops</option><option value="second">Second type</option></select></td>
+            <td><select id="b-target" aria-label="Army B: shoots first at"><option value="any">Anyone</option><option value="first">Main troops</option><option value="second">Second type</option></select></td></tr>
+        </tbody>
+      </table>
+      <p class="note">100% means fighting to the end. Leave ammunition empty for no limit. Fire at a hidden enemy can't be aimed at one type.</p>
+    </details>
+    <div class="pair">
+      <label>Time limit<input id="timeLimit" type="number" min="1" max="1000" step="any" required></label>
+      <label>Random seed<input id="seed" type="number" min="0" max="4294967295" step="1" required></label>
+    </div>
+    <p id="form-error" class="error" role="alert"></p>
+  </form>
+
+  <section class="card" aria-labelledby="h-chart">
+    <h2 id="h-chart">Soldiers over time</h2>
+    <ul class="legend">
+      <li><i class="line a"></i>Army A</li><li><i class="line b"></i>Army B</li>
+      <li><i class="line solid"></i>This battle</li><li><i class="line dashed"></i>Predicted by the law</li>
+    </ul>
+    <div class="plot"><canvas id="chart" tabindex="0" role="img" aria-label="Line chart of soldiers over time. Use the arrow keys to read values."></canvas><div class="tip" id="chart-tip" hidden></div></div>
+    <details><summary>Show as table</summary><div class="scroll"><table class="data" id="chart-table"></table></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="h-result">
+    <h2 id="h-result">Predicted and actual</h2>
+    <table class="data" id="result-table"></table>
+  </section>
+
+  <section class="card" aria-labelledby="h-batch">
+    <h2 id="h-batch">Fight it 500 times</h2>
+    <p class="note">Same armies, 500 different random battles. Shows how often each side wins and with how many survivors.</p>
+    <button id="batch" type="button">Run 500 battles</button>
+    <p id="batch-status" class="note" role="status"></p>
+    <div id="batch-out" hidden>
+      <div class="tiles" id="batch-tiles"></div>
+      <div id="hist-block">
+        <h3>Survivors on the winning side</h3>
+        <ul class="legend"><li><i class="dot b sq"></i>Army B wins</li><li><i class="dot a sq"></i>Army A wins</li></ul>
+        <div class="plot"><canvas id="hist" tabindex="0" role="img" aria-label="Histogram of survivors on the winning side. Use the arrow keys to read values."></canvas><div class="tip" id="hist-tip" hidden></div></div>
+        <details><summary>Show as table</summary><div class="scroll"><table class="data" id="hist-table"></table></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-map">
+    <h2 id="h-map">Win-chance map</h2>
+    <p class="note">Varies two settings from 30% to 170% of what you have now, and fights 100 battles for each square.</p>
+    <div class="axes">
+      <label>Across<select id="map-x"></select></label>
+      <label>Up<select id="map-y"></select></label>
+      <button id="map-run" type="button">Draw map</button>
+    </div>
+    <p id="map-status" class="note" role="status"></p>
+    <div id="map-out" hidden>
+      <div class="scale" aria-hidden="true"><i></i><span>Army B always wins</span><span>Even</span><span>Army A always wins</span></div>
+      <div class="plot"><canvas id="map" tabindex="0" role="img" aria-label="Map of win chances. Use the arrow keys to choose a square."></canvas><div class="tip" id="map-tip" hidden></div></div>
+      <p class="note">The dot is your current setup. A slash means most battles were undecided.</p>
+      <div class="picked"><p id="map-picked" role="status">Choose a square to see its result.</p><button id="map-load" type="button" disabled>Use this setup</button></div>
+      <details><summary>Show as table (chance that Army A wins)</summary><div class="scroll"><table class="data" id="map-table"></table></div></details>
+    </div>
+  </section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
