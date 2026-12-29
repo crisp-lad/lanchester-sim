@@ -3,6 +3,8 @@
 A web app that fights two armies under Lanchester's laws. Each casualty is random, and the
 curve the law predicts is drawn alongside.
 
+**Try it: https://crisp-lad.github.io/lanchester-sim/**
+
 ## Run it
 
 ```sh
