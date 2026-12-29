@@ -95,6 +95,11 @@ details { margin-top: 10px; font-size: 14px; } .controls details { margin: 0; } 
 .picked { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
 .picked p { margin: 0; flex: 1 1 260px; font-size: 14px; }
 
+.guide { grid-column: 1 / -1; }
+.guide p { margin: 0; max-width: 70ch; }
+.topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px 28px; margin-top: 18px; }
+.topics h3 { margin: 0 0 4px; }
+
 @media (max-width: 860px) {
   #map { height: 360px; }
   header, main { padding-left: 12px; padding-right: 12px; }

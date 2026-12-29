@@ -3,7 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lanchester battle simulator</title>
+<title>Lanchester's Laws Battle Simulator</title>
+<meta name="description" content="Free interactive simulator of Lanchester's square and linear laws. Set two armies' size and strength, watch them fight, and compare random battles with the prediction.">
+<link rel="canonical" href="https://crisp-lad.github.io/lanchester-sim/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lanchester's Laws Battle Simulator">
+<meta property="og:description" content="Free interactive simulator of Lanchester's square and linear laws. Set two armies' size and strength, watch them fight, and compare random battles with the prediction.">
+<meta property="og:url" content="https://crisp-lad.github.io/lanchester-sim/">
+<meta property="og:image" content="https://crisp-lad.github.io/lanchester-sim/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two armies of blue and orange dots fighting in the simulator">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lanchester's Laws Battle Simulator",
+  "url": "https://crisp-lad.github.io/lanchester-sim/",
+  "description": "Free interactive simulator of Lanchester's square and linear laws. Set two armies' size and strength, watch them fight, and compare random battles with the prediction.",
+  "image": "https://crisp-lad.github.io/lanchester-sim/social.png",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='5' cy='8' r='4' fill='%23257de0'/><circle cx='11' cy='8' r='4' fill='%23f47230'/></svg>">
 <link rel="stylesheet" href="/src/style.css">
 </head>
@@ -144,6 +173,32 @@
       <p class="note">The dot is your current setup. A slash means most battles were undecided.</p>
       <div class="picked"><p id="map-picked" role="status">Choose a square to see its result.</p><button id="map-load" type="button" disabled>Use this setup</button></div>
       <details><summary>Show as table (chance that Army A wins)</summary><div class="scroll"><table class="data" id="map-table"></table></div></details>
+    </div>
+  </section>
+  <section class="card guide" aria-labelledby="h-guide">
+    <h2 id="h-guide">How Lanchester's laws work</h2>
+    <p>Lanchester's laws are equations for how two armies wear each other down. Frederick Lanchester published them during the First World War to show how much numbers matter in modern combat.</p>
+    <div class="topics">
+      <div>
+        <h3>The square law: aimed fire</h3>
+        <p>When everyone can see and shoot at the enemy, an army's losses depend on how many enemies are firing. Fighting strength then grows with the square of an army's size: twice the soldiers is worth four times the quality.</p>
+      </div>
+      <div>
+        <h3>The linear law: area fire</h3>
+        <p>When soldiers are hidden, fire is spread over an area. The fewer soldiers are left, the fewer are hit. Strength is then simply size times quality, so outnumbering the enemy helps much less.</p>
+      </div>
+      <div>
+        <h3>Example: 1,000 against 800</h3>
+        <p>With equal quality, the larger army wins. Under the square law it keeps √(1,000² − 800²) = 600 soldiers. Under the linear law it keeps only 1,000 − 800 = 200.</p>
+      </div>
+      <div>
+        <h3>Why the battles differ from the prediction</h3>
+        <p>The laws give an average. Here every casualty is random, so each battle strays a little from the curve, and in small or evenly matched fights the weaker side can win.</p>
+      </div>
+      <div>
+        <h3>How to use the simulator</h3>
+        <p>Choose a preset or set up both armies, then press Start. Run 500 battles to see each side's chance of winning, or draw a win-chance map to find the tipping point between victory and defeat.</p>
+      </div>
     </div>
   </section>
 </main>
